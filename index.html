@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAHMI HADIS — Pahami & Amalkan Hadis Nabi SAW</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans (UI Modern) & Amiri (Teks Arab Klasik Jelas) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Konfigurasi Warna & Font Custom Tailwind -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            arabic: ['"Amiri"', 'serif'],
+          },
+          colors: {
+            emeraldbrand: {
+              50: '#F0F7F4',
+              100: '#DCECE5',
+              200: '#B9D9CC',
+              300: '#8ABFA9',
+              400: '#599F84',
+              500: '#358065',
+              600: '#24664F',
+              700: '#1B503E',
+              800: '#163F32',
+              900: '#123429',
+            },
+            sand: {
+              50: '#FDFCFA',
+              100: '#FAF7F0',
+              200: '#F2ECDF',
+              300: '#E5DBC6',
+            },
+            amberwarm: {
+              100: '#FEF3C7',
+              200: '#FDE68A',
+              400: '#FBBF24',
+              500: '#D97706',
+              600: '#B45309',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS untuk Tipografi Arab, Kartu Halus, dan Animasi -->
+  <style>
+    :root {
+      --bg-main: #FAF7F0;
+      --bg-card: #FFFFFF;
+      --border-card: #EAE3D2;
+      --text-main: #1C2B25;
+      --text-muted: #5C6E66;
+    }
+
+    html.dark {
+      --bg-main: #0F1714;
+      --bg-card: #16221E;
+      --border-card: #24352F;
+      --text-main: #F3F6F4;
+      --text-muted: #98ABA3;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    .surface-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 24px;
+      box-shadow: 0 8px 24px -6px rgba(24, 52, 41, 0.05);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    html.dark .surface-card {
+      box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.35);
+    }
+
+    .hadith-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px -8px rgba(36, 102, 79, 0.12);
+    }
+
+    /* Tipografi Arab dengan spasi baris lega agar harakat terbaca jelas */
+    .arabic-text {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+      line-height: 2.25;
+    }
+
+    /* Transisi Tab & Modal */
+    .view-section {
+      display: none;
+      animation: fadeUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes modalSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-animate {
+      animation: modalSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Sembunyikan scrollbar horizontal pada filter chip */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between pb-24 md:pb-12">
+
+  <!-- ==================== NAVBAR ATAS ==================== -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-[#FAF7F0]/90 dark:bg-[#0F1714]/90 border-b border-[#EAE3D2]/70 dark:border-[#24352F]/70 transition-colors">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Logo & Nama Aplikasi -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('explore')">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emeraldbrand-500 to-emeraldbrand-700 text-white flex items-center justify-center shadow-md shadow-emeraldbrand-600/20">
+          <!-- Icon Kitab & Bintang -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+            <path d="M9 7h6"/>
+            <path d="M9 11h4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-extrabold text-base sm:text-lg tracking-tight">FAHMI HADIS</span>
+            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-amberwarm-100 dark:bg-amberwarm-500/20 text-amberwarm-600 dark:text-amberwarm-400">
+              Gen-Z Friendly
+            </span>
+          </div>
+          <p class="text-[11px] text-[#5C6E66] dark:text-[#98ABA3] hidden sm:block">
+            Baca, Pahami & Amalkan Sunnah dalam Keseharian
+          </p>
+        </div>
+      </div>
+
+      <!-- Navigasi Desktop -->
+      <nav class="hidden md:flex items-center gap-1.5 bg-sand-200/70 dark:bg-[#16221E] p-1 rounded-2xl border border-[#EAE3D2] dark:border-[#24352F]">
+        <button data-nav="explore" class="desktop-nav-btn px-4 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-emeraldbrand-700 text-emeraldbrand-700 dark:text-white shadow-sm transition">
+          Jelajah Hadis
+        </button>
+        <button data-nav="saved" class="desktop-nav-btn px-4 py-1.5 rounded-xl text-xs font-bold text-[#5C6E66] dark:text-[#98ABA3] hover:text-emeraldbrand-600 transition">
+          Tersimpan (<span id="nav-saved-count-desktop">0</span>)
+        </button>
+        <button data-nav="quiz" class="desktop-nav-btn px-4 py-1.5 rounded-xl text-xs font-bold text-[#5C6E66] dark:text-[#98ABA3] hover:text-emeraldbrand-600 transition">
+          Uji Pemahaman
+        </button>
+      </nav>
+
+      <!-- Kontrol Kanan: Progress Belajar & Dark Mode -->
+      <div class="flex items-center gap-2">
+        <!-- Pill Progress Pemahaman -->
+        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emeraldbrand-50 dark:bg-emeraldbrand-800/50 border border-emeraldbrand-200 dark:border-emeraldbrand-700/60 text-emeraldbrand-700 dark:text-emeraldbrand-200 text-xs font-bold" title="Jumlah hadis yang sudah dipahami/diamalkan">
+          <span>✨</span>
+          <span id="learned-counter-badge">0/10</span>
+          <span class="hidden sm:inline">Dipahami</span>
+        </div>
+
+        <!-- Tombol Toggle Pengaturan Teks -->
+        <button id="toggle-reader-settings-btn" title="Pengaturan Bacaan" class="w-9 h-9 rounded-full surface-card flex items-center justify-center text-xs font-extrabold hover:scale-105 active:scale-95 transition">
+          Aa
+        </button>
+
+        <!-- Tombol Dark / Light Mode -->
+        <button id="theme-toggle-btn" aria-label="Ubah Tema Gelap/Terang" class="w-9 h-9 rounded-full surface-card flex items-center justify-center hover:scale-105 active:scale-95 transition">
+          <svg id="icon-sun" class="w-4 h-4 hidden text-amberwarm-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg id="icon-moon" class="w-4 h-4 text-emeraldbrand-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer Pengaturan Bacaan (Ukuran Arab & Transliterasi) -->
+    <div id="reader-settings-bar" class="hidden border-t border-[#EAE3D2] dark:border-[#24352F] bg-white/95 dark:bg-[#16221E]/95">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-[#5C6E66] dark:text-[#98ABA3]">Ukuran Teks Arab:</span>
+          <div class="flex bg-sand-100 dark:bg-[#0F1714] p-1 rounded-xl border border-[#EAE3D2] dark:border-[#24352F]">
+            <button data-size="normal" class="font-size-btn px-2.5 py-1 rounded-lg font-bold bg-emeraldbrand-600 text-white">Sedang</button>
+            <button data-size="large" class="font-size-btn px-2.5 py-1 rounded-lg font-bold text-[#5C6E66] dark:text-[#98ABA3]">Besar</button>
+            <button data-size="xlarge" class="font-size-btn px-2.5 py-1 rounded-lg font-bold text-[#5C6E66] dark:text-[#98ABA3]">Ekstra</button>
+          </div>
+        </div>
+
+        <label class="flex items-center gap-2 cursor-pointer select-none font-bold">
+          <input type="checkbox" id="toggle-transliteration-checkbox" checked class="w-4 h-4 accent-emeraldbrand-600 rounded" />
+          <span>Tampilkan Transliterasi Latin (Bantu Baca)</span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== KONTEN UTAMA ==================== -->
+  <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 pt-6 flex-1">
+
+    <!-- ==================== TAB 1: JELAJAH HADIS ==================== -->
+    <section id="view-explore" class="view-section active space-y-6">
+
+      <!-- Hero Banner: Hadis Pilihan Hari Ini -->
+      <div class="surface-card p-6 sm:p-7 bg-gradient-to-br from-emeraldbrand-700 via-emeraldbrand-600 to-emeraldbrand-800 text-white border-none relative overflow-hidden">
+        <!-- Ornamen Geometris Lembut -->
+        <div class="w-48 h-48 rounded-full bg-white/5 absolute -right-12 -top-12 pointer-events-none"></div>
+        <div class="w-32 h-32 rounded-full bg-amberwarm-400/15 absolute right-16 -bottom-12 pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div class="space-y-2.5 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-bold text-amberwarm-200">
+                ☀️ Hadis Pilihan Untukmu
+              </span>
+              <span id="spotlight-source" class="text-xs font-semibold text-emeraldbrand-100">
+                HR. Bukhari & Muslim
+              </span>
+            </div>
+
+            <h1 id="spotlight-title" class="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug">
+              Segala Sesuatu Tergantung Niatnya
+            </h1>
+
+            <p id="spotlight-arabic" class="arabic-text text-2xl sm:text-3xl text-right text-amberwarm-100 py-1">
+              إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى
+            </p>
+
+            <p id="spotlight-translation" class="text-sm text-emeraldbrand-50/95 leading-relaxed">
+              "Sesungguhnya setiap amalan tergantung pada niatnya, dan setiap orang akan mendapatkan sesuai dengan apa yang ia niatkan."
+            </p>
+          </div>
+
+          <div class="flex sm:flex-row lg:flex-col gap-2.5 shrink-0">
+            <button id="spotlight-study-btn" class="flex-1 lg:flex-none px-5 py-3 rounded-2xl bg-amberwarm-400 hover:bg-amberwarm-500 text-emeraldbrand-900 font-extrabold text-xs sm:text-sm shadow-lg transition flex items-center justify-center gap-2">
+              <span>Pelajari & Pahami</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
+            <button id="spotlight-random-btn" class="px-4 py-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs transition flex items-center justify-center gap-1.5">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                <path d="M3 3v5h5"/>
+                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+                <path d="M16 16h5v5"/>
+              </svg>
+              <span>Acak Hadis</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bar Pencarian & Filter Tema -->
+      <div class="space-y-3">
+        <div class="relative">
+          <svg class="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-[#5C6E66] dark:text-[#98ABA3]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input
+            type="text"
+            id="search-hadith-input"
+            placeholder="Cari topik hadis (contoh: marah, niat, senyum, ilmu, Bukhari)..."
+            class="w-full pl-11 pr-10 py-3.5 rounded-2xl surface-card text-sm focus:outline-none focus:ring-2 focus:ring-emeraldbrand-500"
+          />
+          <button id="clear-search-btn" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-[#5C6E66] hover:text-emeraldbrand-600 p-1">
+            ✕
+          </button>
+        </div>
+
+        <!-- Filter Kategori Chip -->
+        <div id="category-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Chip kategori di-render via JavaScript -->
+        </div>
+      </div>
+
+      <!-- Info Jumlah Hasil -->
+      <div class="flex items-center justify-between px-1">
+        <h2 class="text-base sm:text-lg font-extrabold">Kumpulan Hadis & Penjelasannya</h2>
+        <span id="hadith-result-count" class="text-xs font-bold text-[#5C6E66] dark:text-[#98ABA3]">
+          Menampilkan 10 hadis
+        </span>
+      </div>
+
+      <!-- Grid Daftar Kartu Hadis -->
+      <div id="hadith-grid-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Kartu hadis di-render via JavaScript -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: HADIS TERSIMPAN (BOOKMARK) ==================== -->
+    <section id="view-saved" class="view-section space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Hadis Tersimpan</h2>
+          <p class="text-xs sm:text-sm text-[#5C6E66] dark:text-[#98ABA3]">
+            Koleksi hadis pilihanmu untuk dibaca ulang dan diamalkan kapan saja.
+          </p>
+        </div>
+      </div>
+
+      <div id="saved-grid-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Kartu hadis tersimpan di-render via JavaScript -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: UJI PEMAHAMAN (KUIS INTERAKTIF) ==================== -->
+    <section id="view-quiz" class="view-section space-y-5">
+      <div class="max-w-2xl mx-auto space-y-5">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Kuis Pemahaman Hadis</h2>
+          <p class="text-xs sm:text-sm text-[#5C6E66] dark:text-[#98ABA3]">
+            Uji seberapa jauh kamu memahami makna, pesan, dan sumber hadis Nabi SAW dengan cara santai.
+          </p>
+        </div>
+
+        <div id="quiz-container" class="surface-card p-6 sm:p-7 space-y-5">
+          <!-- Konten kuis di-render dinamis oleh JavaScript -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL STUDI MENDALAM HADIS ==================== -->
+  <div id="hadith-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/55 backdrop-blur-xs p-0 sm:p-4">
+    <div id="hadith-modal-panel" class="modal-animate w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white dark:bg-[#16221E] border border-[#EAE3D2] dark:border-[#24352F] rounded-t-3xl sm:rounded-3xl shadow-2xl p-5 sm:p-7 space-y-5">
+      <!-- Header Modal -->
+      <div class="flex items-start justify-between gap-3 border-b border-[#EAE3D2] dark:border-[#24352F] pb-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span id="modal-category" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emeraldbrand-50 dark:bg-emeraldbrand-800/60 text-emeraldbrand-700 dark:text-emeraldbrand-200">
+              Kategori
+            </span>
+            <span id="modal-grade" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amberwarm-100 dark:bg-amberwarm-500/20 text-amberwarm-600 dark:text-amberwarm-300">
+              Shahih
+            </span>
+          </div>
+          <h3 id="modal-title" class="text-lg sm:text-xl font-extrabold leading-snug">
+            Judul Hadis
+          </h3>
+        </div>
+
+        <button id="close-modal-btn" aria-label="Tutup Detail Hadis" class="w-9 h-9 rounded-full bg-sand-100 dark:bg-[#0F1714] flex items-center justify-center text-sm font-bold hover:bg-sand-200 transition shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <!-- Kotak Teks Arab, Transliterasi & Arti -->
+      <div class="p-4 sm:p-5 rounded-2xl bg-sand-100 dark:bg-[#0F1714] border border-[#EAE3D2] dark:border-[#24352F] space-y-3">
+        <p id="modal-arabic" class="arabic-text text-2xl sm:text-3xl text-right font-bold text-emeraldbrand-800 dark:text-emeraldbrand-200">
+          <!-- Teks Arab -->
+        </p>
+        <p id="modal-transliteration" class="text-xs sm:text-sm italic text-emeraldbrand-600 dark:text-emeraldbrand-300 font-medium">
+          <!-- Transliterasi Latin -->
+        </p>
+        <div class="pt-2 border-t border-[#EAE3D2] dark:border-[#24352F]">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#5C6E66] dark:text-[#98ABA3]">Artinya:</span>
+          <p id="modal-translation" class="text-sm sm:text-base font-semibold leading-relaxed mt-1">
+            <!-- Arti Bahasa Indonesia -->
+          </p>
+        </div>
+      </div>
+
+      <!-- Informasi Sumber Kitab & Perawi -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="p-3.5 rounded-2xl bg-emeraldbrand-50/70 dark:bg-emeraldbrand-900/30 border border-emeraldbrand-200/70 dark:border-emeraldbrand-800/50">
+          <span class="text-[11px] font-bold text-emeraldbrand-700 dark:text-emeraldbrand-300 block">📚 Sumber / Kitab Hadis</span>
+          <span id="modal-source" class="text-xs sm:text-sm font-extrabold mt-0.5 block">HR. Bukhari & Muslim</span>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-emeraldbrand-50/70 dark:bg-emeraldbrand-900/30 border border-emeraldbrand-200/70 dark:border-emeraldbrand-800/50">
+          <span class="text-[11px] font-bold text-emeraldbrand-700 dark:text-emeraldbrand-300 block">👤 Sahabat Perawi</span>
+          <span id="modal-narrator" class="text-xs sm:text-sm font-extrabold mt-0.5 block">Umar bin Khattab r.a.</span>
+        </div>
+      </div>
+
+      <!-- Penjelasan Sederhana -->
+      <div class="space-y-1.5">
+        <h4 class="text-sm font-extrabold flex items-center gap-1.5 text-emeraldbrand-700 dark:text-emeraldbrand-300">
+          <span>💡</span> Penjelasan Sederhana
+        </h4>
+        <p id="modal-explanation" class="text-xs sm:text-sm text-[#5C6E66] dark:text-[#C5D3CD] leading-relaxed">
+          <!-- Penjelasan -->
+        </p>
+      </div>
+
+      <!-- Pesan yang Terkandung -->
+      <div class="space-y-2">
+        <h4 class="text-sm font-extrabold flex items-center gap-1.5 text-emeraldbrand-700 dark:text-emeraldbrand-300">
+          <span>🌿</span> Pesan & Pelajaran Utama
+        </h4>
+        <ul id="modal-takeaways" class="space-y-1.5 text-xs sm:text-sm text-[#1C2B25] dark:text-[#E5ECE8]">
+          <!-- List poin pelajaran -->
+        </ul>
+      </div>
+
+      <!-- Tantangan Penerapan Sehari-hari -->
+      <div class="p-4 rounded-2xl bg-amberwarm-100/70 dark:bg-amberwarm-500/15 border border-amberwarm-200 dark:border-amberwarm-500/30 space-y-1.5">
+        <span class="text-xs font-extrabold text-amberwarm-600 dark:text-amberwarm-300 flex items-center gap-1.5">
+          <span>🎯</span> Amalkan dalam Kehidupan Sehari-hari
+        </span>
+        <p id="modal-action" class="text-xs sm:text-sm font-medium leading-relaxed">
+          <!-- Aksi nyata -->
+        </p>
+      </div>
+
+      <!-- Tombol Aksi Bawah Modal -->
+      <div class="flex flex-wrap items-center gap-2.5 pt-2">
+        <button id="modal-learned-btn" class="flex-1 min-w-[160px] py-3 px-4 rounded-2xl bg-emeraldbrand-600 hover:bg-emeraldbrand-700 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+          <span>✓</span>
+          <span id="modal-learned-label">Tandai Sudah Dipahami</span>
+        </button>
+
+        <button id="modal-bookmark-btn" class="py-3 px-4 rounded-2xl bg-sand-100 dark:bg-[#0F1714] border border-[#EAE3D2] dark:border-[#24352F] font-bold text-xs sm:text-sm hover:border-emeraldbrand-500 transition flex items-center justify-center gap-1.5">
+          <span id="modal-bookmark-icon">🔖</span>
+          <span id="modal-bookmark-label">Simpan</span>
+        </button>
+
+        <button id="modal-copy-btn" class="py-3 px-4 rounded-2xl bg-sand-100 dark:bg-[#0F1714] border border-[#EAE3D2] dark:border-[#24352F] font-bold text-xs sm:text-sm hover:border-emeraldbrand-500 transition flex items-center justify-center gap-1.5" title="Salin teks hadis & pesan">
+          <span>📋</span>
+          <span>Salin</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== NAVIGASI BAWAH (MOBILE) ==================== -->
+  <nav class="md:hidden fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-md z-40">
+    <div class="surface-card px-2 py-2 flex items-center justify-around bg-white/95 dark:bg-[#16221E]/95 backdrop-blur-md shadow-xl">
+      <button data-nav="explore" class="mobile-nav-btn flex-1 flex flex-col items-center py-1.5 rounded-2xl bg-emeraldbrand-50 dark:bg-emeraldbrand-800/60 text-emeraldbrand-700 dark:text-emeraldbrand-200 transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+        </svg>
+        <span class="text-[10px] font-bold mt-1">Jelajah</span>
+      </button>
+
+      <button data-nav="saved" class="mobile-nav-btn flex-1 flex flex-col items-center py-1.5 rounded-2xl text-[#5C6E66] dark:text-[#98ABA3] transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
+        </svg>
+        <span class="text-[10px] font-bold mt-1">Tersimpan (<span id="nav-saved-count-mobile">0</span>)</span>
+      </button>
+
+      <button data-nav="quiz" class="mobile-nav-btn flex-1 flex flex-col items-center py-1.5 rounded-2xl text-[#5C6E66] dark:text-[#98ABA3] transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        <span class="text-[10px] font-bold mt-1">Kuis</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-box" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-3 transition-all duration-300">
+    <div class="px-4 py-2.5 rounded-full bg-[#1C2B25] dark:bg-emeraldbrand-100 text-white dark:text-[#0F1714] text-xs font-bold shadow-xl flex items-center gap-2">
+      <span>🌿</span>
+      <span id="toast-text">Notifikasi</span>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    /**
+     * 1. SAFE STORAGE HELPER
+     * Menyimpan bookmark & progres pemahaman pengguna secara aman di browser.
+     */
+    const SafeStorage = (() => {
+      let fallback = {};
+      return {
+        get(key, defaultVal) {
+          try {
+            const raw = window.localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : defaultVal;
+          } catch (e) {
+            return fallback[key] !== undefined ? fallback[key] : defaultVal;
+          }
+        },
+        set(key, val) {
+          try {
+            window.localStorage.setItem(key, JSON.stringify(val));
+          } catch (e) {
+            fallback[key] = val;
+          }
+        }
+      };
+    })();
+
+    /**
+     * 2. DATABASE HADIS TERKURASI UNTUK GENERASI MUDA & MASYARAKAT
+     * Lengkap dengan teks Arab berharakat, transliterasi, arti, sumber kitab,
+     * penjelasan sederhana, pesan utama, serta tantangan amalan harian.
+     */
+    const HADITH_DATA = [
+      {
+        id: 'h1',
+        category: 'Niat & Mindset',
+        title: 'Segala Sesuatu Tergantung Niatnya',
+        arabic: 'إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى',
+        transliteration: 'Innamal a’maalu bin-niyyaat, wa innamaa likullimri-in maa nawaa.',
+        translation: 'Sesungguhnya setiap amalan itu tergantung pada niatnya, dan setiap orang akan mendapatkan balasan sesuai dengan apa yang ia niatkan.',
+        source: 'HR. Bukhari (No. 1) & Muslim (No. 1907)',
+        grade: 'Shahih Muttafaqun ‘Alaih',
+        narrator: 'Umar bin Khattab radhiyallahu ‘anhu',
+        explanation: 'Hadis ini adalah fondasi utama dalam Islam. Aktivitas sehari-hari seperti kuliah, bekerja, olahraga, bahkan membuat konten positif bisa bernilai ibadah dan berpahala besar jika diniatkan untuk mencari ridha Allah dan memberi manfaat, bukan sekadar mencari pujian manusia.',
+        takeaways: [
+          'Niat membedakan antara rutinitas biasa dengan ibadah yang bernilai pahala.',
+          'Kualitas hati lebih utama daripada sekadar tampilan luar sebuah amal.',
+          'Perbarui niat sebelum memulai aktivitas agar tidak lelah sia-sia.'
+        ],
+        dailyAction: 'Sebelum membuka laptop, buku, atau memulai pekerjaan hari ini, berhenti 10 detik dan ucapkan dalam hati: "Ya Allah, aku lakukan ini karena-Mu."'
+      },
+      {
+        id: 'h2',
+        category: 'Akhlak & Lisan',
+        title: 'Berkata Baik atau Lebih Baik Diam',
+        arabic: 'مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ',
+        transliteration: 'Man kaana yu’minu billaahi wal yaumil aakhiri falyaqul khairan au liyashmut.',
+        translation: 'Barangsiapa beriman kepada Allah dan hari akhir, hendaklah ia berkata yang baik atau hendaklah ia diam.',
+        source: 'HR. Bukhari (No. 6018) & Muslim (No. 47)',
+        grade: 'Shahih Muttafaqun ‘Alaih',
+        narrator: 'Abu Hurairah radhiyallahu ‘anhu',
+        explanation: 'Di era media sosial saat ini, "berkata" juga mencakup mengetik komentar, mengunggah status, dan membagikan pesan. Rasulullah SAW mengajarkan filter sederhana sebelum berbicara atau berkomentar: apakah kata-kata ini membawa kebaikan? Jika tidak atau berpotensi menyakiti orang lain, menahan diri adalah tanda keimanan.',
+        takeaways: [
+          'Menjaga lisan dan jari di media sosial adalah ciri nyata seorang mukmin.',
+          'Diam dari ucapan sia-sia jauh lebih selamat daripada banyak bicara tanpa manfaat.',
+          'Gunakan kata-kata untuk menyemangati, menasihati dengan lembut, dan menebar damai.'
+        ],
+        dailyAction: 'Saring setiap komentar atau pesan chat hari ini: pastikan tidak ada nada menyindir, gibah, atau komentar negatif sebelum menekan tombol kirim.'
+      },
+      {
+        id: 'h3',
+        category: 'Mental & Emosi',
+        title: 'Jangan Mudah Marah, Bagimu Surga',
+        arabic: 'لَا تَغْضَبْ',
+        transliteration: 'Laa taghdhab.',
+        translation: 'Janganlah engkau marah.',
+        source: 'HR. Bukhari (No. 6116)',
+        grade: 'Shahih',
+        narrator: 'Abu Hurairah radhiyallahu ‘anhu',
+        explanation: 'Seorang sahabat datang meminta nasihat singkat namun padat kepada Rasulullah SAW. Beliau menjawab dengan satu kalimat yang sangat dalam: "Jangan marah", dan mengulanginya berkali-kali. Kemarahan sering kali membuat seseorang mengambil keputusan gegabah yang disesali di kemudian hari.',
+        takeaways: [
+          'Mengendalikan emosi adalah kunci ketenangan mental dan keharmonisan hubungan.',
+          'Menahan marah bukan berarti lemah, melainkan bukti kedewasaan jiwa.',
+          'Saat marah melanda, ubah posisi (duduk/berbaring), berwudhu, dan baca ta’awudz.'
+        ],
+        dailyAction: 'Jika hari ini ada hal yang memicu emosi (macet, tugas menumpuk, atau ucapan teman), tarik napas dalam 3 kali dan tahan diri untuk tidak langsung membalas dengan nada tinggi.'
+      },
+      {
+        id: 'h4',
+        category: 'Produktivitas',
+        title: 'Tinggalkan Hal yang Tidak Bermanfaat',
+        arabic: 'مِنْ حُسْنِ إِسْلَامِ الْمَرْءِ تَرْكُهُ مَا لَا يَعْنِيهِ',
+        transliteration: 'Min husni islaamil mar-i tarkuhu maa laa ya’niih.',
+        translation: 'Di antara tanda kebaikan Islam seseorang adalah ia meninggalkan hal-hal yang tidak bermanfaat baginya.',
+        source: 'HR. Tirmidzi (No. 2317) & Ibnu Majah (No. 3976)',
+        grade: 'Hasan Shahih',
+        narrator: 'Abu Hurairah radhiyallahu ‘anhu',
+        explanation: 'Generasi muda sering terjebak "scrolling tanpa henti", drama online, atau mengurusi urusan pribadi orang lain yang tidak ada hubungannya dengan masa depan dan akhirat mereka. Hadis ini mengajarkan fokus pada hal-hal yang benar-benar produktif dan bernilai.',
+        takeaways: [
+          'Waktu dan energi adalah aset berharga; fokuskan pada hal yang bermakna.',
+          'Hindari ikut campur urusan orang lain (over-curious) yang tidak membawa maslahat.',
+          'Kualitas keislaman seseorang terlihat dari bagaimana ia mengelola waktunya.'
+        ],
+        dailyAction: 'Kurangi 30 menit waktu scrolling konten hiburan yang kurang bermanfaat hari ini, lalu ganti dengan membaca buku, berdzikir, atau merapikan target belajarmu.'
+      },
+      {
+        id: 'h5',
+        category: 'Kebaikan Harian',
+        title: 'Senyum Tulusmu Adalah Sedekah',
+        arabic: 'تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ',
+        transliteration: 'Tabassamuka fii wajhi akhiika laka shadaqah.',
+        translation: 'Senyummu di hadapan saudaramu (sesama muslim) adalah sedekah bagimu.',
+        source: 'HR. Tirmidzi (No. 1956)',
+        grade: 'Shahih',
+        narrator: 'Abu Dzar Al-Ghifari radhiyallahu ‘anhu',
+        explanation: 'Bersedekah dalam Islam tidak selalu membutuhkan harta yang banyak. Wajah yang ramah, senyuman yang tulus, dan sikap hangat kepada orang di sekitar sudah dicatat sebagai sedekah yang menenangkan hati orang lain.',
+        takeaways: [
+          'Kebaikan kecil yang dilakukan dengan tulus bernilai besar di sisi Allah.',
+          'Sikap ramah mencairkan suasana dan mempererat persaudaraan.',
+          'Tidak ada alasan untuk pelit berbuat baik karena senyum tidak memerlukan biaya.'
+        ],
+        dailyAction: 'Berikan senyuman ramah dan sapaan hangat kepada keluarga di rumah, teman kampus/kantor, atau pekerja yang kamu temui hari ini.'
+      },
+      {
+        id: 'h6',
+        category: 'Kebaikan Harian',
+        title: 'Sebaik-baik Manusia yang Paling Bermanfaat',
+        arabic: 'خَيْرُ النَّاسِ أَنْفَعُهُمْ لِلنَّاسِ',
+        transliteration: 'Khairun-naasi anfa’uhum lin-naas.',
+        translation: 'Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia lainnya.',
+        source: 'HR. Thabrani & Daraquthni (Shahihul Jami’ No. 3289)',
+        grade: 'Hasan',
+        narrator: 'Jabir bin Abdullah radhiyallahu ‘anhu',
+        explanation: 'Standar kesuksesan sejati dalam pandangan Islam bukanlah seberapa tinggi jabatan atau seberapa populer seseorang, melainkan seberapa besar dampak positif dan manfaat yang ia hadirkan untuk sesama.',
+        takeaways: [
+          'Jadikan keahlian, ilmu, dan tenagamu sebagai jalan membantu orang lain.',
+          'Manfaat bisa berupa bantuan kecil, berbagi catatan ilmu, atau menjadi pendengar yang baik.',
+          'Hidup terasa jauh lebih bermakna ketika keberadaan kita dirindukan karena kebaikannya.'
+        ],
+        dailyAction: 'Cari satu bantuan kecil yang bisa kamu berikan hari ini—entah membantu pekerjaan rumah, berbagi ilmu kepada teman, atau meringankan beban orang lain.'
+      },
+      {
+        id: 'h7',
+        category: 'Ilmu & Belajar',
+        title: 'Menuntut Ilmu Memudahkan Jalan ke Surga',
+        arabic: 'مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا، سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ',
+        transliteration: 'Man salaka thariiqan yaltamisu fiihi ‘ilman, sahhalallaahu lahu bihi thariiqan ilal jannah.',
+        translation: 'Barangsiapa menempuh suatu jalan untuk mencari ilmu, maka Allah akan memudahkan baginya jalan menuju surga.',
+        source: 'HR. Muslim (No. 2699)',
+        grade: 'Shahih',
+        narrator: 'Abu Hurairah radhiyallahu ‘anhu',
+        explanation: 'Semangat belajar adalah DNA seorang muslim. Baik menghadiri majelis ilmu, membaca kajian hadis di aplikasi ini, maupun mempelajari ilmu yang bermanfaat bagi umat, semuanya menjadi sebab Allah membukakan pintu-pintu kemudahan menuju surga.',
+        takeaways: [
+          'Belajar tidak mengenal batas usia dan tidak berhenti setelah lulus sekolah/kuliah.',
+          'Ilmu yang benar membimbing amal agar sesuai dengan tuntunan Rasulullah SAW.',
+          'Setiap langkah dan kuota yang digunakan untuk belajar kebaikan dicatat sebagai pahala.'
+        ],
+        dailyAction: 'Luangkan minimal 10 menit hari ini untuk membaca satu bahasan ilmu agama atau ilmu bermanfaat dan catat satu poin pentingnya.'
+      },
+      {
+        id: 'h8',
+        category: 'Keluarga',
+        title: 'Ridha Allah Bergantung pada Ridha Orang Tua',
+        arabic: 'رِضَا الرَّبِّ فِي رِضَا الْوَالِدِ، وَسَخَطُ الرَّبِّ فِي سَخَطِ الْوَالِدِ',
+        transliteration: 'Ridhar-rabbi fii ridhal waalidi, wa sakhathur-rabbi fii sakhathil waalid.',
+        translation: 'Ridha Allah tergantung pada ridha orang tua, dan murka Allah tergantung pada murka orang tua.',
+        source: 'HR. Tirmidzi (No. 1899)',
+        grade: 'Shahih',
+        narrator: 'Abdullah bin Amr radhiyallahu ‘anhuma',
+        explanation: 'Sering kali kesibukan membuat anak muda lupa memperhatikan perasaan orang tua. Padahal, keberkahan hidup, kelancaran rezeki, dan ridha Allah sangat erat kaitannya dengan bakti dan kelembutan sikap kita kepada ayah dan ibu.',
+        takeaways: [
+          'Berbakti kepada orang tua adalah pintu keberkahan paling dekat di rumah sendiri.',
+          'Jaga nada bicara agar selalu lembut dan penuh hormat kepada ayah dan ibu.',
+          'Mintalah doa restu orang tua dalam setiap rencana besar hidupmu.'
+        ],
+        dailyAction: 'Hubungi atau temui orang tuamu hari ini, tanyakan kabar dan kesehatan mereka, lalu ucapkan terima kasih atas doa dan dukungan mereka.'
+      },
+      {
+        id: 'h9',
+        category: 'Mental & Emosi',
+        title: 'Definisi Kuat yang Sesungguhnya',
+        arabic: 'لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ',
+        transliteration: 'Laisasy-syadiidu bish-shura’ah, innamasy-syadiidul-ladzii yamliku nafsahu ‘indal ghadhab.',
+        translation: 'Orang yang kuat bukanlah yang pandai bergulat (menang berkelahi), tetapi orang yang kuat adalah yang mampu mengendalikan dirinya ketika marah.',
+        source: 'HR. Bukhari (No. 6114) & Muslim (No. 2609)',
+        grade: 'Shahih Muttafaqun ‘Alaih',
+        narrator: 'Abu Hurairah radhiyallahu ‘anhu',
+        explanation: 'Rasulullah SAW meluruskan standar "keren" dan "kuat". Kekuatan sejati bukan pada otot atau keberanian melampiaskan amarah, melainkan kemampuan menguasai ego dan menenangkan diri di puncak emosi.',
+        takeaways: [
+          'Self-control (pengendalian diri) adalah kekuatan mental tingkat tinggi.',
+          'Menang dalam debat dengan emosi justru merusak ketenangan hati.',
+          'Latih ketangguhan jiwa dengan memaafkan dan bersikap tenang saat diprovokasi.'
+        ],
+        dailyAction: 'Latih self-control hari ini: saat merasa kesal atau terburu-buru, perlambat reaksimu dan pilih respons yang paling tenang.'
+      },
+      {
+        id: 'h10',
+        category: 'Niat & Mindset',
+        title: 'Allah Melihat Hati dan Amalmu',
+        arabic: 'إِنَّ اللَّهَ لَا يَنْظُرُ إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ، وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ',
+        transliteration: 'Innallaaha laa yanzhuru ilaa shuwarikum wa amwaalikum, wa laakin yanzhuru ilaa quluubikum wa a’maalikum.',
+        translation: 'Sesungguhnya Allah tidak melihat kepada rupa dan harta kalian, tetapi Allah melihat kepada hati dan amal perbuatan kalian.',
+        source: 'HR. Muslim (No. 2564)',
+        grade: 'Shahih',
+        narrator: 'Abu Hurairah radhiyallahu ‘anhu',
+        explanation: 'Di tengah budaya membandingkan fisik, gaya hidup, dan materi di media sosial, hadis ini menjadi obat minder (insecurity) yang sangat menenangkan. Di hadapan Allah, kemuliaanmu ditentukan oleh kebersihan hati dan ketulusan amal.',
+        takeaways: [
+          'Jangan merasa rendah diri karena keterbatasan materi atau penampilan.',
+          'Fokus merawat kebersihan hati dari rasa iri, sombong, dan riya.',
+          'Setiap orang punya kesempatan yang sama untuk mulia di sisi Allah lewat amal shalih.'
+        ],
+        dailyAction: 'Syukuri tiga nikmat yang kamu miliki hari ini tanpa membandingkannya dengan pencapaian orang lain di media sosial.'
+      }
+    ];
+
+    /**
+     * 3. BANK SOAL KUIS PEMAHAMAN HADIS
+     */
+    const QUIZ_QUESTIONS = [
+      {
+        question: 'Menurut hadis riwayat Bukhari dan Muslim, faktor utama yang menentukan nilai dan balasan sebuah amalan adalah...',
+        options: [
+          'Banyaknya jumlah orang yang melihat',
+          'Niat di dalam hati pelakunya',
+          'Besarnya biaya yang dikeluarkan',
+          'Lamanya waktu pengerjaan'
+        ],
+        correctIndex: 1,
+        explanation: 'Benar! "Innamal a’maalu bin-niyyaat" — setiap amalan tergantung pada niatnya.'
+      },
+      {
+        question: 'Apa nasihat singkat yang diulang-ulang Rasulullah SAW ketika seorang sahabat meminta pesan padat untuk hidupnya?',
+        options: [
+          'Perbanyaklah harta',
+          'Janganlah engkau marah',
+          'Seringlah bepergian',
+          'Jadilah orang yang paling populer'
+        ],
+        correctIndex: 1,
+        explanation: 'Tepat! Rasulullah SAW bersabda "Laa taghdhab" (Janganlah engkau marah) dalam HR. Bukhari No. 6116.'
+      },
+      {
+        question: 'Bagaimana tuntunan hadis Nabi SAW jika kita ragu apakah perkataan atau komentar kita membawa kebaikan?',
+        options: [
+          'Tetap sampaikan agar terlihat aktif',
+          'Lebih baik diam dan menahan diri',
+          'Sampaikan secara anonim',
+          'Debat sampai lawan bicara kalah'
+        ],
+        correctIndex: 1,
+        explanation: 'MasyaAllah benar! "Falyaqul khairan au liyashmut" — hendaklah berkata baik atau hendaklah diam.'
+      },
+      {
+        question: 'Siapakah yang disebut sebagai "orang yang kuat" sesungguhnya menurut sabda Rasulullah SAW?',
+        options: [
+          'Orang yang selalu menang dalam adu fisik',
+          'Orang yang memiliki suara paling keras',
+          'Orang yang mampu mengendalikan dirinya saat marah',
+          'Orang yang tidak pernah merasa sedih'
+        ],
+        correctIndex: 2,
+        explanation: 'Benar sekali! Kekuatan sejati adalah kemampuan menguasai ego dan menahan amarah.'
+      },
+      {
+        question: 'Berdasarkan HR. Tirmidzi No. 1956, sikap sederhana kepada sesama yang bernilai sedekah adalah...',
+        options: [
+          'Senyuman tulus di hadapan saudara',
+          'Memamerkan barang baru',
+          'Diam saat disapa teman',
+          'Mengomentari kekurangan orang lain'
+        ],
+        correctIndex: 0,
+        explanation: 'Tepat! "Tabassamuka fii wajhi akhiika laka shadaqah" — senyummu di hadapan saudaramu adalah sedekah.'
+      }
+    ];
+
+    /**
+     * 4. STATE APLIKASI
+     */
+    let state = {
+      theme: SafeStorage.get('fahmi_theme', 'light'),
+      arabicSize: SafeStorage.get('fahmi_arabic_size', 'normal'),
+      showTransliteration: SafeStorage.get('fahmi_translit', true),
+      bookmarks: SafeStorage.get('fahmi_bookmarks', []),
+      learnedIds: SafeStorage.get('fahmi_learned', []),
+      selectedCategory: 'Semua',
+      searchQuery: '',
+      spotlightId: 'h1',
+      activeModalHadithId: null,
+      quizIndex: 0,
+      quizScore: 0,
+      quizAnswered: false,
+      selectedOptionIndex: null
+    };
+
+    function saveState() {
+      SafeStorage.set('fahmi_theme', state.theme);
+      SafeStorage.set('fahmi_arabic_size', state.arabicSize);
+      SafeStorage.set('fahmi_translit', state.showTransliteration);
+      SafeStorage.set('fahmi_bookmarks', state.bookmarks);
+      SafeStorage.set('fahmi_learned', state.learnedIds);
+    }
+
+    /**
+     * 5. TOAST NOTIFICATION
+     */
+    let toastTimer;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const text = document.getElementById('toast-text');
+      text.textContent = msg;
+      box.classList.remove('opacity-0', '-translate-y-3');
+      box.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.remove('opacity-100', 'translate-y-0');
+        box.classList.add('opacity-0', '-translate-y-3');
+      }, 2300);
+    }
+
+    /**
+     * 6. PENGATURAN TEMA & KENYAMANAN BACA
+     */
+    function applyTheme() {
+      const html = document.documentElement;
+      const sun = document.getElementById('icon-sun');
+      const moon = document.getElementById('icon-moon');
+      if (state.theme === 'dark') {
+        html.classList.add('dark');
+        sun.classList.remove('hidden');
+        moon.classList.add('hidden');
+      } else {
+        html.classList.remove('dark');
+        sun.classList.add('hidden');
+        moon.classList.remove('hidden');
+      }
+    }
+
+    function getArabicFontClass() {
+      if (state.arabicSize === 'large') return 'text-2xl sm:text-3xl';
+      if (state.arabicSize === 'xlarge') return 'text-3xl sm:text-4xl';
+      return 'text-xl sm:text-2xl';
+    }
+
+    function applyReaderSettingsUI() {
+      document.getElementById('toggle-transliteration-checkbox').checked = state.showTransliteration;
+      document.querySelectorAll('.font-size-btn').forEach(btn => {
+        if (btn.dataset.size === state.arabicSize) {
+          btn.className = 'font-size-btn px-2.5 py-1 rounded-lg font-bold bg-emeraldbrand-600 text-white';
+        } else {
+          btn.className = 'font-size-btn px-2.5 py-1 rounded-lg font-bold text-[#5C6E66] dark:text-[#98ABA3]';
+        }
+      });
+    }
+
+    document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+      state.theme = state.theme === 'light' ? 'dark' : 'light';
+      applyTheme();
+      saveState();
+    });
+
+    document.getElementById('toggle-reader-settings-btn').addEventListener('click', () => {
+      document.getElementById('reader-settings-bar').classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.font-size-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.arabicSize = btn.dataset.size;
+        saveState();
+        applyReaderSettingsUI();
+        renderHadithGrid();
+        renderSavedGrid();
+        if (state.activeModalHadithId) openHadithModal(state.activeModalHadithId);
+      });
+    });
+
+    document.getElementById('toggle-transliteration-checkbox').addEventListener('change', (e) => {
+      state.showTransliteration = e.target.checked;
+      saveState();
+      renderHadithGrid();
+      renderSavedGrid();
+      if (state.activeModalHadithId) openHadithModal(state.activeModalHadithId);
+    });
+
+    /**
+     * 7. UPDATE BADGE PROGRESS & BOOKMARK
+     */
+    function updateCounters() {
+      document.getElementById('learned-counter-badge').textContent = `${state.learnedIds.length}/${HADITH_DATA.length}`;
+      document.getElementById('nav-saved-count-desktop').textContent = state.bookmarks.length;
+      document.getElementById('nav-saved-count-mobile').textContent = state.bookmarks.length;
+    }
+
+    /**
+     * 8. HADIS PILIHAN (HERO SPOTLIGHT)
+     */
+    function renderSpotlight() {
+      const hadith = HADITH_DATA.find(h => h.id === state.spotlightId) || HADITH_DATA[0];
+      document.getElementById('spotlight-source').textContent = hadith.source;
+      document.getElementById('spotlight-title').textContent = hadith.title;
+      document.getElementById('spotlight-arabic').textContent = hadith.arabic;
+      document.getElementById('spotlight-translation').textContent = `"${hadith.translation}"`;
+    }
+
+    document.getElementById('spotlight-study-btn').addEventListener('click', () => {
+      openHadithModal(state.spotlightId);
+    });
+
+    document.getElementById('spotlight-random-btn').addEventListener('click', () => {
+      const others = HADITH_DATA.filter(h => h.id !== state.spotlightId);
+      const randomItem = others[Math.floor(Math.random() * others.length)];
+      state.spotlightId = randomItem.id;
+      renderSpotlight();
+      showToast('Hadis pilihan diperbarui ✨');
+    });
+
+    /**
+     * 9. FILTER KATEGORI & PENCARIAN
+     */
+    function renderCategoryFilters() {
+      const categories = ['Semua', ...new Set(HADITH_DATA.map(h => h.category))];
+      const container = document.getElementById('category-filters');
+      container.innerHTML = '';
+
+      categories.forEach(cat => {
+        const isActive = state.selectedCategory === cat;
+        const btn = document.createElement('button');
+        btn.className = `shrink-0 px-4 py-2 rounded-full text-xs font-bold transition ${
+          isActive
+            ? 'bg-emeraldbrand-600 text-white shadow-sm'
+            : 'surface-card text-[#5C6E66] dark:text-[#98ABA3] hover:text-emeraldbrand-600'
+        }`;
+        btn.textContent = cat;
+        btn.addEventListener('click', () => {
+          state.selectedCategory = cat;
+          renderCategoryFilters();
+          renderHadithGrid();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    const searchInput = document.getElementById('search-hadith-input');
+    const clearSearchBtn = document.getElementById('clear-search-btn');
+
+    searchInput.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value.trim().toLowerCase();
+      clearSearchBtn.classList.toggle('hidden', state.searchQuery === '');
+      renderHadithGrid();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      state.searchQuery = '';
+      clearSearchBtn.classList.add('hidden');
+      renderHadithGrid();
+    });
+
+    /**
+     * 10. RENDER KARTU HADIS
+     */
+    function createHadithCardElement(hadith) {
+      const isBookmarked = state.bookmarks.includes(hadith.id);
+      const isLearned = state.learnedIds.includes(hadith.id);
+      const arabicSizeClass = getArabicFontClass();
+
+      const card = document.createElement('article');
+      card.className = 'surface-card hadith-card p-5 flex flex-col justify-between gap-4 cursor-pointer';
+
+      card.innerHTML = `
+        <div class="space-y-3">
+          <!-- Bar Atas: Kategori, Status Dipahami & Bookmark -->
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emeraldbrand-50 dark:bg-emeraldbrand-800/60 text-emeraldbrand-700 dark:text-emeraldbrand-200">
+                ${hadith.category}
+              </span>
+              ${isLearned ? `
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amberwarm-100 dark:bg-amberwarm-500/20 text-amberwarm-600 dark:text-amberwarm-300">
+                  ✓ Dipahami
+                </span>
+              ` : ''}
+            </div>
+
+            <button data-bookmark-card="${hadith.id}" title="${isBookmarked ? 'Hapus dari Tersimpan' : 'Simpan Hadis'}" class="w-8 h-8 rounded-full bg-sand-100 dark:bg-[#0F1714] flex items-center justify-center text-sm hover:scale-110 transition">
+              ${isBookmarked ? '🔖' : '📑'}
+            </button>
+          </div>
+
+          <!-- Judul Hadis -->
+          <h3 class="text-base font-extrabold leading-snug">
+            ${hadith.title}
+          </h3>
+
+          <!-- Teks Arab -->
+          <div class="p-3.5 rounded-2xl bg-sand-100/80 dark:bg-[#0F1714] border border-[#EAE3D2]/70 dark:border-[#24352F]">
+            <p class="arabic-text ${arabicSizeClass} text-right font-bold text-emeraldbrand-800 dark:text-emeraldbrand-200">
+              ${hadith.arabic}
+            </p>
+            ${state.showTransliteration ? `
+              <p class="text-[11px] italic text-emeraldbrand-600 dark:text-emeraldbrand-300 mt-1.5">
+                ${hadith.transliteration}
+              </p>
+            ` : ''}
+          </div>
+
+          <!-- Terjemahan Singkat -->
+          <p class="text-xs sm:text-sm text-[#5C6E66] dark:text-[#C5D3CD] leading-relaxed">
+            "${hadith.translation}"
+          </p>
+        </div>
+
+        <!-- Footer Kartu: Sumber Kitab & Tombol Pelajari -->
+        <div class="pt-3 border-t border-[#EAE3D2] dark:border-[#24352F] flex items-center justify-between gap-2">
+          <span class="text-[11px] font-bold text-[#5C6E66] dark:text-[#98ABA3] truncate">
+            📚 ${hadith.source}
+          </span>
+          <span class="text-xs font-extrabold text-emeraldbrand-600 dark:text-emeraldbrand-300 shrink-0 flex items-center gap-1">
+            Pahami
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </span>
+        </div>
+      `;
+
+      // Klik tombol bookmark langsung di kartu
+      card.querySelector('[data-bookmark-card]').addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleBookmark(hadith.id);
+      });
+
+      // Klik kartu untuk membuka penjelasan mendalam
+      card.addEventListener('click', () => {
+        openHadithModal(hadith.id);
+      });
+
+      return card;
+    }
+
+    function renderHadithGrid() {
+      const container = document.getElementById('hadith-grid-container');
+      const filtered = HADITH_DATA.filter(h => {
+        const matchCat = state.selectedCategory === 'Semua' || h.category === state.selectedCategory;
+        const q = state.searchQuery;
+        const matchQuery = !q ||
+          h.title.toLowerCase().includes(q) ||
+          h.translation.toLowerCase().includes(q) ||
+          h.explanation.toLowerCase().includes(q) ||
+          h.source.toLowerCase().includes(q) ||
+          h.category.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      document.getElementById('hadith-result-count').textContent = `Menampilkan ${filtered.length} hadis`;
+      container.innerHTML = '';
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full surface-card p-8 text-center space-y-2">
+            <div class="text-2xl">🔍</div>
+            <h3 class="text-sm font-extrabold">Hadis tidak ditemukan</h3>
+            <p class="text-xs text-[#5C6E66] dark:text-[#98ABA3]">
+              Coba kata kunci lain seperti "niat", "marah", "senyum", atau pilih kategori "Semua".
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(hadith => {
+        container.appendChild(createHadithCardElement(hadith));
+      });
+    }
+
+    function renderSavedGrid() {
+      const container = document.getElementById('saved-grid-container');
+      const savedList = HADITH_DATA.filter(h => state.bookmarks.includes(h.id));
+      container.innerHTML = '';
+
+      if (savedList.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full surface-card p-8 text-center space-y-2.5">
+            <div class="text-3xl">🔖</div>
+            <h3 class="text-base font-extrabold">Belum Ada Hadis Tersimpan</h3>
+            <p class="text-xs sm:text-sm text-[#5C6E66] dark:text-[#98ABA3] max-w-md mx-auto">
+              Tekan ikon simpan pada kartu hadis mana saja untuk mengumpulkannya di halaman ini agar mudah dibaca ulang.
+            </p>
+            <button onclick="switchTab('explore')" class="mt-2 px-4 py-2 rounded-xl bg-emeraldbrand-600 text-white text-xs font-bold">
+              Jelajahi Hadis
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      savedList.forEach(hadith => {
+        container.appendChild(createHadithCardElement(hadith));
+      });
+    }
+
+    /**
+     * 11. BOOKMARK & TANDAI DIPAHAMI
+     */
+    function toggleBookmark(id) {
+      const idx = state.bookmarks.indexOf(id);
+      if (idx === -1) {
+        state.bookmarks.push(id);
+        showToast('Hadis disimpan ke koleksi 🔖');
+      } else {
+        state.bookmarks.splice(idx, 1);
+        showToast('Dihapus dari hadis tersimpan');
+      }
+      saveState();
+      updateCounters();
+      renderHadithGrid();
+      renderSavedGrid();
+      if (state.activeModalHadithId === id) updateModalActionButtons(id);
+    }
+
+    function toggleLearned(id) {
+      const idx = state.learnedIds.indexOf(id);
+      if (idx === -1) {
+        state.learnedIds.push(id);
+        showToast('MasyaAllah! Ditandai sudah dipahami ✨');
+      } else {
+        state.learnedIds.splice(idx, 1);
+        showToast('Status dipahami dibatalkan');
+      }
+      saveState();
+      updateCounters();
+      renderHadithGrid();
+      renderSavedGrid();
+      if (state.activeModalHadithId === id) updateModalActionButtons(id);
+    }
+
+    /**
+     * 12. MODAL STUDI MENDALAM HADIS
+     */
+    const modalBackdrop = document.getElementById('hadith-modal');
+
+    function updateModalActionButtons(id) {
+      const isLearned = state.learnedIds.includes(id);
+      const isBookmarked = state.bookmarks.includes(id);
+
+      const learnedBtn = document.getElementById('modal-learned-btn');
+      const learnedLabel = document.getElementById('modal-learned-label');
+      if (isLearned) {
+        learnedBtn.className = 'flex-1 min-w-[160px] py-3 px-4 rounded-2xl bg-amberwarm-400 text-emeraldbrand-950 font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-2';
+        learnedLabel.textContent = 'Sudah Dipahami & Diamalkan';
+      } else {
+        learnedBtn.className = 'flex-1 min-w-[160px] py-3 px-4 rounded-2xl bg-emeraldbrand-600 hover:bg-emeraldbrand-700 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2';
+        learnedLabel.textContent = 'Tandai Sudah Dipahami';
+      }
+
+      document.getElementById('modal-bookmark-icon').textContent = isBookmarked ? '🔖' : '📑';
+      document.getElementById('modal-bookmark-label').textContent = isBookmarked ? 'Tersimpan' : 'Simpan';
+    }
+
+    function openHadithModal(id) {
+      const hadith = HADITH_DATA.find(h => h.id === id);
+      if (!hadith) return;
+
+      state.activeModalHadithId = id;
+
+      document.getElementById('modal-category').textContent = hadith.category;
+      document.getElementById('modal-grade').textContent = hadith.grade;
+      document.getElementById('modal-title').textContent = hadith.title;
+
+      const modalArabic = document.getElementById('modal-arabic');
+      modalArabic.textContent = hadith.arabic;
+      modalArabic.className = `arabic-text ${getArabicFontClass()} text-right font-bold text-emeraldbrand-800 dark:text-emeraldbrand-200`;
+
+      const modalTranslit = document.getElementById('modal-transliteration');
+      modalTranslit.textContent = hadith.transliteration;
+      modalTranslit.classList.toggle('hidden', !state.showTransliteration);
+
+      document.getElementById('modal-translation').textContent = `"${hadith.translation}"`;
+      document.getElementById('modal-source').textContent = hadith.source;
+      document.getElementById('modal-narrator').textContent = hadith.narrator;
+      document.getElementById('modal-explanation').textContent = hadith.explanation;
+      document.getElementById('modal-action').textContent = hadith.dailyAction;
+
+      const takeawaysEl = document.getElementById('modal-takeaways');
+      takeawaysEl.innerHTML = '';
+      hadith.takeaways.forEach(point => {
+        const li = document.createElement('li');
+        li.className = 'flex items-start gap-2';
+        li.innerHTML = `<span class="text-emeraldbrand-600 dark:text-emeraldbrand-300 font-bold mt-0.5">•</span><span>${point}</span>`;
+        takeawaysEl.appendChild(li);
+      });
+
+      updateModalActionButtons(id);
+
+      modalBackdrop.classList.remove('hidden');
+      modalBackdrop.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeHadithModal() {
+      state.activeModalHadithId = null;
+      modalBackdrop.classList.add('hidden');
+      modalBackdrop.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('close-modal-btn').addEventListener('click', closeHadithModal);
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) closeHadithModal();
+    });
+
+    document.getElementById('modal-learned-btn').addEventListener('click', () => {
+      if (state.activeModalHadithId) toggleLearned(state.activeModalHadithId);
+    });
+
+    document.getElementById('modal-bookmark-btn').addEventListener('click', () => {
+      if (state.activeModalHadithId) toggleBookmark(state.activeModalHadithId);
+    });
+
+    // Salin teks hadis menggunakan document.execCommand('copy') agar kompatibel di iFrame & Mobile
+    document.getElementById('modal-copy-btn').addEventListener('click', () => {
+      const hadith = HADITH_DATA.find(h => h.id === state.activeModalHadithId);
+      if (!hadith) return;
+
+      const shareText = `*${hadith.title}*\n\n${hadith.arabic}\n\n"${hadith.translation}"\n(${hadith.source})\n\n💡 Pesan Utama:\n- ${hadith.takeaways.join('\n- ')}\n\n— Dipelajari via Aplikasi FAHMI HADIS`;
+
+      const tempArea = document.createElement('textarea');
+      tempArea.value = shareText;
+      tempArea.style.position = 'fixed';
+      tempArea.style.opacity = '0';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Teks hadis & pesan berhasil disalin 📋');
+      } catch (err) {
+        showToast('Gagal menyalin teks');
+      }
+      document.body.removeChild(tempArea);
+    });
+
+    /**
+     * 13. KUIS INTERAKTIF PEMAHAMAN HADIS
+     */
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+
+      // Jika semua soal sudah selesai
+      if (state.quizIndex >= QUIZ_QUESTIONS.length) {
+        const percentage = Math.round((state.quizScore / QUIZ_QUESTIONS.length) * 100);
+        container.innerHTML = `
+          <div class="text-center space-y-4 py-4">
+            <div class="w-16 h-16 rounded-3xl bg-amberwarm-100 dark:bg-amberwarm-500/20 text-3xl flex items-center justify-center mx-auto">
+              🏆
+            </div>
+            <div>
+              <h3 class="text-xl font-extrabold">Alhamdulillah, Kuis Selesai!</h3>
+              <p class="text-xs sm:text-sm text-[#5C6E66] dark:text-[#98ABA3] mt-1">
+                Skor pemahamanmu: <strong class="text-emeraldbrand-600 dark:text-emeraldbrand-300">${state.quizScore} dari ${QUIZ_QUESTIONS.length} soal (${percentage}%)</strong>
+              </p>
+            </div>
+            <p class="text-xs sm:text-sm leading-relaxed max-w-md mx-auto text-[#5C6E66] dark:text-[#C5D3CD]">
+              Terus baca dan renungi penjelasan hadis agar ajaran Rasulullah SAW semakin melekat dalam keseharian.
+            </p>
+            <button id="restart-quiz-btn" class="px-6 py-3 rounded-2xl bg-emeraldbrand-600 hover:bg-emeraldbrand-700 text-white font-bold text-xs sm:text-sm transition">
+              Ulangi Kuis Pemahaman
+            </button>
+          </div>
+        `;
+        document.getElementById('restart-quiz-btn').addEventListener('click', () => {
+          state.quizIndex = 0;
+          state.quizScore = 0;
+          state.quizAnswered = false;
+          state.selectedOptionIndex = null;
+          renderQuiz();
+        });
+        return;
+      }
+
+      const currentQ = QUIZ_QUESTIONS[state.quizIndex];
+      container.innerHTML = `
+        <div class="flex items-center justify-between text-xs font-bold text-[#5C6E66] dark:text-[#98ABA3]">
+          <span>Pertanyaan ${state.quizIndex + 1} dari ${QUIZ_QUESTIONS.length}</span>
+          <span class="px-2.5 py-1 rounded-full bg-emeraldbrand-50 dark:bg-emeraldbrand-800/50 text-emeraldbrand-700 dark:text-emeraldbrand-200">
+            Skor: ${state.quizScore}
+          </span>
+        </div>
+
+        <h3 class="text-base sm:text-lg font-extrabold leading-snug">
+          ${currentQ.question}
+        </h3>
+
+        <div class="space-y-2.5" id="quiz-options-list">
+          ${currentQ.options.map((opt, idx) => {
+            let btnClass = 'w-full text-left p-4 rounded-2xl border text-xs sm:text-sm font-semibold transition ';
+            if (!state.quizAnswered) {
+              btnClass += 'bg-sand-100/80 dark:bg-[#0F1714] border-[#EAE3D2] dark:border-[#24352F] hover:border-emeraldbrand-500';
+            } else if (idx === currentQ.correctIndex) {
+              btnClass += 'bg-emeraldbrand-50 dark:bg-emeraldbrand-900/50 border-emeraldbrand-500 text-emeraldbrand-800 dark:text-emeraldbrand-200 font-bold';
+            } else if (idx === state.selectedOptionIndex) {
+              btnClass += 'bg-red-50 dark:bg-red-950/40 border-red-400 text-red-700 dark:text-red-300';
+            } else {
+              btnClass += 'bg-sand-100/50 dark:bg-[#0F1714]/50 border-[#EAE3D2] dark:border-[#24352F] opacity-60';
+            }
+            return `<button data-opt-idx="${idx}" class="${btnClass}">${String.fromCharCode(65 + idx)}. ${opt}</button>`;
+          }).join('')}
+        </div>
+
+        ${state.quizAnswered ? `
+          <div class="p-4 rounded-2xl bg-amberwarm-100/70 dark:bg-amberwarm-500/15 border border-amberwarm-200 dark:border-amberwarm-500/30 text-xs sm:text-sm leading-relaxed">
+            <strong>Penjelasan:</strong> ${currentQ.explanation}
+          </div>
+          <div class="flex justify-end">
+            <button id="next-quiz-btn" class="px-5 py-2.5 rounded-2xl bg-emeraldbrand-600 hover:bg-emeraldbrand-700 text-white font-bold text-xs sm:text-sm transition">
+              ${state.quizIndex === QUIZ_QUESTIONS.length - 1 ? 'Lihat Hasil Akhir' : 'Pertanyaan Berikutnya →'}
+            </button>
+          </div>
+        ` : ''}
+      `;
+
+      if (!state.quizAnswered) {
+        container.querySelectorAll('[data-opt-idx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const chosen = Number(btn.dataset.optIdx);
+            state.quizAnswered = true;
+            state.selectedOptionIndex = chosen;
+            if (chosen === currentQ.correctIndex) {
+              state.quizScore += 1;
+            }
+            renderQuiz();
+          });
+        });
+      } else {
+        document.getElementById('next-quiz-btn').addEventListener('click', () => {
+          state.quizIndex += 1;
+          state.quizAnswered = false;
+          state.selectedOptionIndex = null;
+          renderQuiz();
+        });
+      }
+    }
+
+    /**
+     * 14. NAVIGASI TAB (DESKTOP & MOBILE)
+     */
+    function switchTab(tabName) {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(`view-${tabName}`).classList.add('active');
+
+      // Update desktop nav
+      document.querySelectorAll('.desktop-nav-btn').forEach(btn => {
+        if (btn.dataset.nav === tabName) {
+          btn.className = 'desktop-nav-btn px-4 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-emeraldbrand-700 text-emeraldbrand-700 dark:text-white shadow-sm transition';
+        } else {
+          btn.className = 'desktop-nav-btn px-4 py-1.5 rounded-xl text-xs font-bold text-[#5C6E66] dark:text-[#98ABA3] hover:text-emeraldbrand-600 transition';
+        }
+      });
+
+      // Update mobile nav
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        if (btn.dataset.nav === tabName) {
+          btn.className = 'mobile-nav-btn flex-1 flex flex-col items-center py-1.5 rounded-2xl bg-emeraldbrand-50 dark:bg-emeraldbrand-800/60 text-emeraldbrand-700 dark:text-emeraldbrand-200 transition';
+        } else {
+          btn.className = 'mobile-nav-btn flex-1 flex flex-col items-center py-1.5 rounded-2xl text-[#5C6E66] dark:text-[#98ABA3] transition';
+        }
+      });
+
+      if (tabName === 'saved') renderSavedGrid();
+      if (tabName === 'quiz') renderQuiz();
+    }
+
+    document.querySelectorAll('[data-nav]').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.nav));
+    });
+
+    /**
+     * 15. INISIALISASI APLIKASI
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme();
+      applyReaderSettingsUI();
+      updateCounters();
+      renderSpotlight();
+      renderCategoryFilters();
+      renderHadithGrid();
+      renderSavedGrid();
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>
